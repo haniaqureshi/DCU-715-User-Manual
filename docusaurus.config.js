@@ -26,7 +26,7 @@ const DEFAULT_EXCLUDE = ['**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**', '**/*.test.
 // The two PDFs, published next to the website by .github/workflows/deploy.yml
 const PDF_FILES = {
   customer: 'DCU-715-User-Manual.pdf',
-  internal: 'DCU-715-User-Manual-ITR-Internal.pdf',
+  internal: 'DCU-715-User-Manual-(Internal).pdf',
 };
 
 // Docs version shown in the navbar. Update this when you tag a new release on GitHub.
