@@ -31,14 +31,16 @@ const ROOT = process.cwd(); // the repo folder (where "yarn pdf" is run)
 // Change these values to update the PDFs. Nothing else needs editing.
 const EDITIONS = {
   customer: {
-    title: "DCU 715 User Manual",                     // text on the left of the header
+    title: "DCU715 User Manual - Customer",           // PDF title (shown in the viewer's tab / title bar)
+    header: "DCU715 User Manual \u00b7 Customer",     // text on the left of each page's header
     coverFolder: "pdf/cover/customer",                // put ONE .png or .jpg cover image here
-    outputFile: "pdf/DCU-715-User-Manual.pdf",        // must match PDF_FILES in docusaurus.config.js
+    outputFile: "pdf/DCU715-User-Manual-Customer.pdf", // must match PDF_FILES in docusaurus.config.js
   },
   internal: {
-    title: "DCU 715 User Manual \u00b7 ITR Internal",
+    title: "DCU715 User Manual - Internal",
+    header: "DCU715 User Manual \u00b7 Internal",
     coverFolder: "pdf/cover/internal",
-    outputFile: "pdf/DCU-715-User-Manual-ITR-Internal.pdf",
+    outputFile: "pdf/DCU715-User-Manual-Internal.pdf",
   },
 };
 const VERSION = "v1.0.0";                   // text on the right of the header
@@ -115,7 +117,7 @@ for (const name of editionsToBuild) {
   const { PDFDocument } = createRequire(docsToPdfCli)("pdf-lib");
 
   for (const name of editionsToBuild) {
-  const { title: TITLE, outputFile: OUTPUT_FILE } = EDITIONS[name];
+  const { title: TITLE, header: HEADER, outputFile: OUTPUT_FILE } = EDITIONS[name];
   const coverPath = covers[name];
   console.log(`\n######## ${TITLE} ########`);
 
@@ -140,7 +142,7 @@ for (const name of editionsToBuild) {
     "--pdfMargin=18mm,15mm,22mm,15mm",                    // top, right, bottom, left
     "--disableCover",                                     // we add our own cover in Step 3
     "--tocTitle=Contents",                                // title of the contents page
-    `--headerTemplate=${headerTemplate(TITLE)}`,
+    `--headerTemplate=${headerTemplate(HEADER)}`,
     `--footerTemplate=${footerTemplate}`,
     `--cssStyle=${css}`,                                  // apply pdf/pdf.css
     // On GitHub Actions (CI=true) Chrome must run without its sandbox, or it will not start.
@@ -161,6 +163,9 @@ for (const name of editionsToBuild) {
   // Insert a new first page, the same size as the others, and fill it with the cover
   const { width, height } = pdf.getPage(0).getSize();
   pdf.insertPage(0, [width, height]).drawImage(cover, { x: 0, y: 0, width, height });
+
+  // The title PDF viewers show in the tab / title bar (otherwise it is the first page's title)
+  pdf.setTitle(TITLE);
 
   fs.writeFileSync(pdfPath, await pdf.save());
   console.log(`\nDone: ${OUTPUT_FILE}`);

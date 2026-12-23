@@ -17,16 +17,16 @@ const IS_PDF_BUILD = process.env.PDF_BUILD === 'true';
 const EDITION = IS_PDF_BUILD && process.env.PDF_EDITION === 'customer' ? 'customer' : 'internal';
 
 // Docs left out of the Customer PDF (paths inside the docs folder).
-// The Advanced Settings overview page (index.mdx) stays and shows a short note instead.
-const CUSTOMER_EXCLUDE = ['4-DCUSetup/4-AdvanceSettings/[0-9]*.{md,mdx}'];
+// The whole Advanced Settings section is left out; the DCU Setup overview has a one-line note instead.
+const CUSTOMER_EXCLUDE = ['4-DCUSetup/4-AdvanceSettings/**'];
 
 // Docusaurus' own default exclude list, kept so files starting with "_" are still skipped
 const DEFAULT_EXCLUDE = ['**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**', '**/*.test.{js,jsx,ts,tsx}', '**/__tests__/**'];
 
 // The two PDFs, published next to the website by .github/workflows/deploy.yml
 const PDF_FILES = {
-  customer: 'DCU-715-User-Manual.pdf',
-  internal: 'DCU-715-User-Manual-(Internal).pdf',
+  customer: 'DCU715-User-Manual-Customer.pdf',
+  internal: 'DCU715-User-Manual-Internal.pdf',
 };
 
 // Docs version shown in the navbar. Update this when you tag a new release on GitHub.
