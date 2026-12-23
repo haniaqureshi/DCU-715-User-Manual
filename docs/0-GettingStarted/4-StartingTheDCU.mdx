@@ -10,55 +10,85 @@ import Figure from "@site/src/components/Figure";
 
 # Starting the DCU
 
-When you turn on the DCU, the ITR application initializes the device and then opens the Dashboard. This page describes the initialization screen and the Dashboard.
+When you turn on the DCU, the ITR application initializes the device and then opens the Home screen. This page describes each value on the **DCU Initialization** screen and what the colors of the readings mean.
 
-## DCU Initialization
-When the ITR application starts, the **DCU Initialization** screen is displayed automatically. During startup, the
-system initializes the DCU by loading the required components and verifying the device status. The screen also 
-displays the internal voltage values, signal channel readings, auxiliary channel readings, and the overall system 
-status. 
+## DCU Initialization screen
+
+When the ITR application starts, the **DCU Initialization** screen appears automatically, as shown in <FigureRef id="DCU-Initialization-Screen" />. During startup, the DCU loads the required components and checks the device status. The screen also displays the device information, internal voltages, signal channel readings, auxiliary channel readings, and test status.
 
 <FigureProvider>
     <Figure 
         id="DCU-Initialization-Screen" 
-        src="/img/0-Intro/DCUInitializationScreen-Light.jpg"
-        srcDark="/img/0-Intro/DCUInitializationScreen-Dark.png"
-        caption="DCU Initialization Screen" 
-        alt={"DCU Initialization screen. The four initialization steps (Loading Language Tables, Initializing A/D, Opening Database, Read Filter Tables) all show Ok. Below are the Internal Voltages, Signal Channels (accel and bias channels X, Y and Z) and Auxiliary Channels (Aux1 and Aux2, AC and DC) readings, a status line with Total Count 0 and Saturated False, and Ready in the task status bar."}
+        src="/img/0-Intro/4-StartingTheDCU/DCUInitializationScreen-Light.jpg"
+        srcDark="/img/0-Intro/4-StartingTheDCU/DCUInitializationScreen-Dark.png"
+        caption="DCU Initialization screen" 
+        alt={"DCU Initialization screen. The four initialization steps (Loading Language Tables, Initializing A/D, Opening Database, Read Filter Tables) all show Ok. Below are the Internal Voltages, Signal Channels (accel and bias channels X, Y and Z) and Auxiliary Channels (Aux1 and Aux2, AC and DC) readings. The Battery value is red and all the other readings are green. At the bottom are a status line with Total Count 0 and Saturated False, and the task status bar."}
         width="70%"
     />
 </FigureProvider>
 
-## DCU Screen Description 
-The following components are available in <FigureRef id="DCU-Initialization-Screen" />.
+The header bar at the top of the screen is the same on every screen. For details, see [Screen layout](./5-ScreenLayout.mdx#header-bar).
 
-| Components         | Description                                                                                                                                            |                                                                                                                                          
-| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DCU Initialization | Displays the status of the initialization process, such as loading language tables, initializing A/D, opening the database, and reading filter tables. |
-| Internal Voltages  | Displays the DCU internal voltage values and battery voltage.                                                                                          |
-| Signal Channels    | Displays the accelerometer and bias channel readings.                                                                                                  | 
-| Auxiliary Channels | Displays the AC and DC readings for the auxiliary channels.                                                                                            |
-| Status Bar         | Displays the current device status, total count, and saturation status.                                                                                |
+### Device information
 
+The top row of the screen identifies the DCU, its software, and its technician.
 
-## Dashboard Preview
-After the DCU initialization process is completed successfully, the **Dashboard** screen opens automatically. The
-Dashboard provides access to the main functional modules of the device. 
+| Value   | Description |
+| :------ | :---------- |
+| Device  | Displays the DCU number of the device. This value also appears as **DCU number** in [Show System Settings](../4-DCUSetup/3-Settings/8-ShowSystemSettings.mdx). <br />**Example:** 07150997C |
+| Version | Displays the version of the DCU software that's installed. To install a newer version, use [Software Upgrade](../4-DCUSetup/1-Maintenance/5-SoftwareUpgrade.mdx). This value also appears as **Version** in [Show System Settings](../4-DCUSetup/3-Settings/8-ShowSystemSettings.mdx). <br />**Example:** 0.3.2.69 |
+| User    | Displays the technician name assigned to the DCU. This value also appears as **Tech. name** in [Show System Settings](../4-DCUSetup/3-Settings/8-ShowSystemSettings.mdx). To change it, use [Technician Name](../4-DCUSetup/3-Settings/3-TechnicianName.mdx). <br />**Example:** savcd |
 
-**Procedure:**
-1. Power on the DCU device.
-2. Wait for the **DCU Initialization** process to complete.
-3. The Dashboard screen opens automatically.
-4. Tap any module to access its corresponding menu and options.
+### Initialization steps
 
-The Dashboard displays the following options as shown in the <FigureRef id="DCU-Dashboard"/>.
-<FigureProvider>
-    <Figure 
-        id="DCU-Dashboard" 
-        src="/img/0-Intro/DCUDashboard-Light.jpg"
-        srcDark="/img/0-Intro/DCUDashboard-Dark.png"
-        caption="DCU Dashboard" 
-        alt={"Dashboard with the prompt 'Select menu item' and five buttons: Routes, Measurements, Special Tests, DCU Setup and Power, plus a Cancel button."}
-        width="70%"
-    />
-</FigureProvider>
+The **DCU Initialization** section lists the four startup steps. Each step displays **Ok** when it completes successfully.
+
+| Step                       | Description |
+| :------------------------- | :---------- |
+| 1. Loading Language Tables | Loads the text for the display language. |
+| 2. Initializing A/D        | Starts the analog-to-digital (A/D) converter, which converts sensor signals into digital values. |
+| 3. Opening Database        | Opens the DCU database. |
+| 4. Read Filter Tables      | Loads the digital filter profiles. For details, see [Show Filter Table](../4-DCUSetup/4-AdvanceSettings/10-ShowFilterTable.mdx). |
+
+### Voltage and channel readings
+
+The **Internal Voltages**, **Signal Channels**, and **Auxiliary Channels** sections display readings in volts. The number to the right of each reading is its limit violation count: the number of times the reading was outside its acceptable range.
+
+| Section            | Reading       | Description |
+| :----------------- | :------------ | :---------- |
+| Internal Voltages  | + 5 V         | Displays the measured voltage of a +5 V supply. The screen shows two +5 V readings. <br />**Example:** 5.090 |
+| Internal Voltages  | - 5 V         | Displays the measured voltage of the -5 V supply. <br />**Example:** -4.984 |
+| Internal Voltages  | + 20 V        | Displays the measured voltage of the +20 V supply. <br />**Example:** 20.108 |
+| Internal Voltages  | + 3.3 V       | Displays the measured voltage of the +3.3 V supply. <br />**Example:** 3.303 |
+| Internal Voltages  | Battery       | Displays the battery voltage. <br />**Example:** 18.461 |
+| Signal Channels    | Accel Channels: Channel X, Channel Y, Channel Z | Displays the voltage of each accelerometer axis channel. <br />**Example:** Channel X = 0.902 |
+| Signal Channels    | Bias Channels: Channel X, Channel Y, Channel Z  | Displays the bias voltage of each accelerometer axis channel. <br />**Example:** Channel X = 9.128 |
+| Auxiliary Channels | AC: Aux1, Aux2 | Displays the AC voltage of each auxiliary channel. <br />**Example:** Aux1 = 0.913 |
+| Auxiliary Channels | DC: Aux1, Aux2 | Displays the DC voltage of each auxiliary channel. <br />**Example:** Aux1 = 2.706 |
+
+### Test status
+
+The bottom of the screen summarizes the readings and shows the current task status.
+
+| Value           | Description |
+| :-------------- | :---------- |
+| Total Count     | Displays the total number of limit violations. <br />**Example:** 0 |
+| Saturated       | Indicates whether any channel has exceeded its saturation threshold. <br />**Example:** False |
+| Task status bar | Displays the status of the current task. **Ready** means that initialization is complete. For the other status messages, see [Task status bar](./5-ScreenLayout.mdx#task-status-bar). <br />**Example:** Ready |
+
+### Value colors
+
+The color of a voltage or channel reading shows whether the value is within its acceptable range, as described in the following table.
+
+| Color | Meaning |
+| :---- | :------ |
+| Green | The value is within the acceptable range. |
+| Red   | The value is outside the acceptable range. The color is the same whether the value is too low or too high. On the DCU screen, this red can look orange. |
+
+For example, in <FigureRef id="DCU-Initialization-Screen" />, the **Battery** value is red because it's outside the acceptable range. All the other readings are green.
+
+To check the readings again after startup, see [Voltage Tests](../4-DCUSetup/2-Diagnostics/3-VoltageTests.mdx).
+
+## After initialization
+
+When initialization is complete, the Home screen appears automatically. It shows the ITR logo and is the starting point for all tasks on the DCU. The next page, [Screen layout](./5-ScreenLayout.mdx), describes the areas of the screen.

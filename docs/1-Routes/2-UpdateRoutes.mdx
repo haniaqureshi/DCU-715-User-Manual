@@ -10,14 +10,13 @@ sidebar_label: 'Update Routes'
 import { FigureProvider, FigureRef } from "@site/src/components/FigureContext";
 import Figure from "@site/src/components/Figure";
 
-The **Update Routes** option is used to load, refresh, or download routes from the configured connection source.
-All routes are maintained on the backend server, and this option ensures that the latest routes are synchronized 
-with the DCU device.
+Use the **Update Routes** option to download routes from ITR, from CMAS, or from a USB flash drive to the local database 
+on the DCU. The DCU doesn't update routes automatically, so use this option whenever you need the latest route data.
 
 :::info 
-    - Routes created or updated on the server are reflected here.
-    - Deleted routes are automatically removed from the list after synchronization.
-    - The route list is retrieved from the server and stored locally on the device.
+    - Routes that are created or updated on the server appear on the DCU only after you download them.
+    - Routes that are deleted on the server are removed from the list the next time you load it.
+    - The route list comes from the selected connection source. The routes that you download are stored in the local database on the DCU.
     - Routes are arranged in alphabetical order for easy access.
     - Users can select, download, or clear routes easily.
 :::
@@ -25,9 +24,9 @@ with the DCU device.
 1. Click **Update Routes** from the main menu interface.
 2. The Update Routes layout will open as shown in <FigureRef id="Update-Route-Route-List-Screen"/>. 
 3. If the device cannot establish a proper link with the remote server upon opening this layout, an orange alert bar with the status **"Connection error"** and message "No connection to the server" will pop up at the very bottom of the screen.
-4. Click the **Load Route List** button on the upper-right control section to initiate a server database request and retrieve available updates.
+4. Click the **Load Route List** button on the upper-right control section to retrieve the available routes from the selected connection source.
 5. If the system fails to sync or fetch the data after clicking this button, the bottom orange "Connection error"warning notification will persist or reappear.
-6. Once a stable sync is established, the application grid updates and displays all configured client profiles retrieved directly from the database server.
+6. Once the connection is established, the list displays the routes that are available to download.
 7. Select the required path sequences by tapping them individually, or use the Select All option button to mass-highlight the files.
 8. Click the active Select action button to transfer and **download** the selected parameters down onto your local handheld device storage setup.
 <FigureProvider>

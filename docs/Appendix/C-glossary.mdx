@@ -30,8 +30,8 @@ The recorded vibration data captured when an accelerometer is placed on a machin
 A predefined, ordered set of measurement points and parameters, downloaded to the DCU, that guides the technician through data collection on specific machines or areas. <br />
 - **Measurement Point**: 
 A specific, uniquely identified (6-digit ID) location and orientation on a machine where vibration data is collected. <br />
-- **SQL Server**: 
-The backend database that stores and synchronizes route, measurement, and configuration data with the DCU. <br />
+- **Local Database**: 
+The database on the DCU that stores the downloaded routes. It isn't updated automatically. To get the latest routes, a technician downloads them from ITR, from CMAS, or from a USB flash drive. <br />
 - **ITR.com**: 
 A cloud-based connection source used to transmit, receive, and synchronize routes, measurements, and software updates with the DCU. <br />
 - **Cable Integrity Check (Cable Check)**: 
@@ -93,9 +93,9 @@ A filter that removes low-frequency signal content below a configured cutoff fre
 - **Battery Test**: 
 A Maintenance function that verifies battery health by running a discharge cycle and recording voltage, capacity, and duration values to a report file. <br />
 - **Battery Capacity**: 
-The remaining charge of the DCU battery, displayed as a percentage during the Battery Test and in the Show Battery Table. <br />
+The remaining charge of the DCU battery, displayed as a percentage during the Battery Test<InternalOnly> and in the Show Battery Table</InternalOnly>. <br />
 - **Battery Cutout**: 
-The minimum battery voltage threshold below which the DCU will automatically shut down, shown in the Show Battery Table. <br />
+The minimum battery voltage threshold below which the DCU will automatically shut down<InternalOnly>, shown in the Show Battery Table</InternalOnly>. <br />
 - **Internet Test**: 
 A Maintenance function that confirms the DCU has an active network connection and displays connection status, interface name, type, and speed. <br />
 - **Touchscreen Calibration**: 
@@ -132,6 +132,10 @@ A read-only Settings screen that displays current device configuration values su
 A Settings function used to add, edit, select, and delete CMAS server connection entries on the DCU. <br />
 - **WiFi Setup**: 
 A Settings function used to turn Wi-Fi on or off, scan for available wireless networks, and connect the DCU to a network. <br />
+
+{/* Advanced Settings terms: only in the website and the ITR Internal PDF */}
+<InternalOnly>
+
 - **Advanced Settings**: 
 A password-protected submenu (7-digit password) under DCU Setup that provides access to low-level device configuration options such as Device ID, DFPID, DCU Type, and System Switches. <br />
 - **Aux DC Offset Test**: 
@@ -140,13 +144,28 @@ An Advanced Settings function that calibrates and verifies the DC offset levels 
 An Advanced Settings function that configures the voltage threshold used to verify a sensor is electrically stable before a measurement begins. <br />
 - **DCU Type**: 
 An Advanced Settings function used to define the hardware model of the DCU (e.g., DCU 714, DCU 715) so the correct processing and calibration constants are applied. <br />
+
+</InternalOnly>
+
+<CustomerOnly>
+
+- **Advanced Settings**: 
+A password-protected submenu under DCU Setup that ITR uses during the manufacturing and setup of the DCU. It is not available to users. <br />
+
+</CustomerOnly>
+
 - **Device ID**: 
 A unique numerical identification code assigned to a specific DCU unit, used to track field units and attribute measurement data correctly. <br />
 - **DFPID (Digital Filter Profile ID)**: 
 An identifier that assigns a specific digital filter profile to the DCU's signal-processing engine. <br />
+
+<InternalOnly>
+
 - **Master Battery Curve**: 
 A discharge-characteristic profile generated for the DCU's battery, used by the system to provide accurate battery percentage readings.<br />
 - **Sequence Number**: 
 An internal counter that tracks data packets transmitted to the CMAS server; can be manually reset for troubleshooting synchronization issues. <br />
 - **System Switches**: 
 An Advanced Settings screen used to enable or disable core hardware functions, software behaviors, and diagnostic modes (e.g., Simulation Mode, Legacy View, Aging Route Notifications). <br />
+
+</InternalOnly>

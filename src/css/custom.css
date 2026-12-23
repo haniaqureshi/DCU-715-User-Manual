@@ -97,6 +97,19 @@ html[data-theme='light'] {
   --ifm-navbar-search-input-placeholder-color: #606770;
 }
 
+/* Page background in the light theme (1.4.3, failure F24).
+   Infima leaves the light background transparent, so the dark text sits on whatever
+   the browser paints behind the page. Where that default is dark (some browsers,
+   embedded viewers and user settings), body text became nearly invisible.
+   The dark theme already sets its own background. */
+html[data-theme='light'] {
+  --ifm-background-color: #ffffff;
+}
+html[data-theme='light'],
+html[data-theme='light'] body {
+  background-color: var(--ifm-background-color);
+}
+
 /* ============================================================
    Navbar (Tonder-style)
    Row 1: "DCU 715" wordmark | wide centred search | Support,
@@ -447,6 +460,57 @@ html:not(:has(.theme-doc-sidebar-container)) .navbar-sidebar-toggle {
 @media (max-width: 400px) {
   .navbar__title::after {
     display: none;
+  }
+}
+
+/* ============================================================
+   "Download PDF" menu in the top bar (next to Support).
+   The rules above turn every right-hand dropdown into an icon
+   (for the language menu); these put the text back for this one.
+   ============================================================ */
+.navbar__items--right .dropdown > .navbar__link.navbar-download {
+  width: auto;
+  height: auto;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--navbar-muted-color);
+}
+
+.navbar__items--right .dropdown > .navbar__link.navbar-download:hover {
+  color: var(--ifm-navbar-link-hover-color);
+}
+
+/* Download icon before the label */
+.navbar__items--right .dropdown > .navbar__link.navbar-download::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: var(--download-icon) center / contain no-repeat;
+  mask: var(--download-icon) center / contain no-repeat;
+}
+
+:root {
+  --download-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3Cpath d='M12 15V3'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 997px) {
+  /* Sit just before Support, pushed to the right like Support was */
+  .navbar__items--right .dropdown:has(> .navbar-download) {
+    order: 1;
+    margin-left: auto;
+    padding: 0;
+  }
+
+  .navbar-support {
+    margin-left: 0;
+  }
+
+  /* Menu items: same small text as the top bar */
+  .navbar__items--right .dropdown:has(> .navbar-download) .dropdown__link {
+    font-size: 0.8125rem;
   }
 }
 
@@ -1076,4 +1140,10 @@ html.plugin-docs .site-footer--page {
   .site-footer__powered img {
     transition: none;
   }
+}
+
+/* When <InternalOnly>/<CustomerOnly> splits one list into two lists that sit
+   right next to each other (e.g. the Glossary), close the gap so it reads as one list */
+.markdown ul + ul {
+  margin-top: calc(-1 * var(--ifm-list-margin) + var(--ifm-list-item-margin));
 }

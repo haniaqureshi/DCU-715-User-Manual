@@ -16,12 +16,13 @@ data collection and machine condition monitoring.
 Before accessing and working with routes, the system performs internal checks (such as voltage and system validation) 
 to ensure the device is operating correctly.
 
-All route-related data is managed through a backend server and stored in a central database (SQL Server), 
-which is connected to the ITR system. This ensures that routes created, updated, or deleted on the server are 
-properly synchronized with the DCU device. 
+Routes are stored in a local database on the DCU. The DCU doesn't update this data automatically. To get the latest 
+routes, you must download them manually. For more information, see [Update Routes](./2-UpdateRoutes.mdx).
 
 Routes are designed to organize measurement activities for industrial equipment, and they can also be configured 
-based on different client locations or operational areas. To explore the routes module see <FigureRef id="DCU-Routes-Sub-Menu" />.
+based on different client locations or operational areas. 
+
+To open the Routes submenu, from the **Main Menu**, select **Routes**. The **Routes** submenu appears, as shown in <FigureRef id="DCU-Routes-Sub-Menu" />.
 
 <FigureProvider>
     <Figure 

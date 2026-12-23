@@ -21,4 +21,4 @@ yarn-debug.log*
 yarn-error.log*
 
 /build-pdf
-pdf/DCU-715-User-Manual.pdf
+pdf/*.pdf

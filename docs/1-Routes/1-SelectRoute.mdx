@@ -10,12 +10,12 @@ import { FigureProvider, FigureRef } from "@site/src/components/FigureContext";
 import Figure from "@site/src/components/Figure";
 
 The **Select Route** option allows the user to choose a measurement route for data collection.
-Once you select this option the system will display all routes that are currently available on the device. These 
-routes are typically downloaded by technicians from the DCU and stored locally after synchronization with the server.
+Once you select this option the system will display all routes that are currently available on the device. Technicians 
+download these routes from ITR, from CMAS, or from a USB flash drive, and the DCU stores them in its local database.
 
 **Key-Points:**
 
-<ul><li>The route list is fetched from the database (SQL Server).</li>
+<ul><li>The route list is loaded from the local database on the DCU.</li>
 <li>Only downloaded and available routes are displayed.</li>
 <li>Routes are used to perform measurements on industrial equipment through the ITR system.</li></ul>
 
@@ -418,9 +418,6 @@ box will appear as shown in <FigureRef id="Sensor-Type-Screen" />
 2. Modify the **Sensor** type and **Sensitivity** dropdown options to comply with single-axis specifications, then
 click **Ok** to return to the configuration screen.
 
-**Navigation:** <br />
-Dashboard → Routes → Select Route → Area/Machines → Measurement Screen → More → Add Point → Sensor
-
 <FigureProvider>
     <Figure 
         id="Sensor-Type-Screen" 
@@ -503,9 +500,6 @@ channels, and machine location details before or after collecting vibration data
 The **Trouble Code** feature allows operators to assign standard diagnostic condition codes or custom notes to a 
 specific measurement point. This is used to flag field issues, machine orientation states, or specific vibration
 observations during data collection.
-
-**Navigation:** <br />
-Dashboard → Routes → Select Route → Area/Machines → Measurement Screen → More → Trouble Codes 
 
 **Procedure:**
 1. Access **Measure Data > More > Trouble Code** screen.

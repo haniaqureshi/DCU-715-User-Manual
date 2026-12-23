@@ -3,6 +3,16 @@
 import { FigureProvider, FigureRef } from "@site/src/components/FigureContext";
 import Figure from "@site/src/components/Figure";
 
+<CustomerOnly>
+
+The **Advanced Settings** submodule is used by ITR during the manufacturing and setup of the DCU. It is password protected and is not available to users.
+
+</CustomerOnly>
+
+{/* Everything below is for ITR staff only: the website and the ITR Internal PDF.
+    The Customer PDF leaves it out, together with the Advanced Settings pages. */}
+<InternalOnly>
+
 Use the **Advanced Settings** submodule to configure advanced device options on the DCU. This submodule is password protected. You need a valid 7-digit password to open its submenu.
 
 ## Open the Advanced Settings submenu
@@ -79,3 +89,5 @@ The **Advanced Settings** submenu contains the following functions:
 
 - To return to the **DCU Setup** submenu, select **Back**.
 - To return to the Home screen, select **Cancel**.
+
+</InternalOnly>

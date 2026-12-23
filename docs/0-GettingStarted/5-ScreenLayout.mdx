@@ -2,7 +2,7 @@
 sidebar_position: 5
 sidebar_label: 'Screen Layout'
 toc_min_heading_level: 2
-toc_max_heading_level: 3
+toc_max_heading_level: 6
 ---
 
 import { FigureProvider, FigureRef } from "@site/src/components/FigureContext";
@@ -10,32 +10,103 @@ import Figure from "@site/src/components/Figure";
 
 # Screen Layout
 
-Every screen in the DCU application uses the same layout. This page describes the areas of the screen and the status icons shown in the task status bar.
+Every screen in the DCU application uses the same layout, with four areas: the header bar, the main workspace, the task status bar, and the system alert bar. This page describes each area, what the battery icon colors and task status messages mean, how to view recent system messages in the System Alerts dialog, and how to open the Main Menu.
 
-## DCU Application Screen Layout
-The DCU screen is divided into 3 main areas: the **header bar**, the **main workspace**, and the **footer notification** area as shown in figure <FigureRef id="DCU-Application-Screen-Layout"/>.
+## Screen areas
+
+The Home screen has four main areas, labeled A to D in <FigureRef id="DCU-Application-Screen-Layout"/>. The following sections describe each area.
 
 <FigureProvider>
     <Figure 
         id="DCU-Application-Screen-Layout" 
-        src="/img/0-Intro/DCUApplicationScreenLayout-Light.png" 
-        srcDark="/img/0-Intro/DCUApplicationScreenLayout-Dark.jpg"
-        caption="DCU Application Screen Layout" 
-        alt={"DCU start screen showing the ITR logo, outlined in red into four labelled areas: A, the header bar at the top with the instruction, screenshot icon, battery level, date and time, and Menu button; B, the main workspace; C, the task status bar at the bottom left; and D, the system alert bar at the bottom right."}
+        src="/img/0-Intro/5-ScreenLayout/DCUApplicationScreenLayout-Light.png" 
+        srcDark="/img/0-Intro/5-ScreenLayout/DCUApplicationScreenLayout-Dark.jpg"
+        caption="DCU application screen layout" 
+        alt={"DCU Home screen showing the ITR logo, outlined in red into four labeled areas: A, the header bar at the top with the instruction and software version, camera icon, battery level, Turn off Screen button, time and date, and Menu button; B, the main workspace; C, the task status bar at the bottom left; and D, the system alert bar at the bottom right."}
         width="70%"
     />
 </FigureProvider>
 
-| #   | Components                              | Description                                                                                                                                                                                                                         | 
-| :-  | :-------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A   | Header bar                              | Displays the current screen title, instruction, or navigation path. It also shows the screenshot icon, battery charge, date and time, and the **Menu button**. The **Menu** button returns the user to the main menu from submenus. |                                                                                                                                                                                                       
-| B   | Main workspace                          | Displays the main content of the selected screen. This is where the user performs tests, views data, configures settings, and completes operational tasks.                                                                          |   
-| C   | Task status bar                         | Displays short status messages related to the current task or operation. These messages may be standard recurring messages or messages specific to the current screen.                                                              |
-| D   | System alert bar                        | Displays the most recent system message. Double-clicking this area opens the **System Alerts Panel**, which shows the recent system message history.                                                                                |                                                                                                                                                                                                               
+### Header bar
 
-## Task Status Bar
-The **Task status** bar is displayed at the bottom of the screen and provides real-time feedback on the current state of
-the active operation. The status bar updates automatically as the DCU processes tasks. The following table describes the status indicators displayed in the task status bar.
+The header bar (A) appears at the top of every screen. It displays the current screen title, instruction, or navigation path, together with the camera icon, battery charge, **Turn off Screen**, time and date, and **Menu** or the ITR logo. Its content changes with the screen that's open. It has three variations, described in the following sections.
+
+#### On the Home screen
+
+On the Home screen, the header bar shows an instruction and the software version on the left, and **Menu** on the right, as shown in <FigureRef id="Header-Bar-Home-Screen" />. To open the **Main Menu**, select **Menu**.
+
+<FigureProvider>
+    <Figure 
+        id="Header-Bar-Home-Screen" 
+        src="/img/0-Intro/5-ScreenLayout/HeaderBarHomeScreen-Light.png"
+        srcDark="/img/0-Intro/5-ScreenLayout/HeaderBarHomeScreen-Dark.png"
+        caption="Header bar on the Home screen" 
+        alt={"Header bar with the instruction 'Click 'Menu' button to start working' and the software version on the left, followed by the camera icon, a green battery icon at 100%, the Turn off Screen button, the time and date, and the Menu button."}
+        width="100%"
+    />
+</FigureProvider>
+
+#### In the Main Menu and submenus
+
+When the **Main Menu** or a submenu is open, the ITR logo replaces **Menu**, as shown in <FigureRef id="Header-Bar-Main-Menu" />. On all other screens, **Menu** appears.
+
+<FigureProvider>
+    <Figure 
+        id="Header-Bar-Main-Menu" 
+        src="/img/0-Intro/5-ScreenLayout/HeaderBarMainMenu-Light.png"
+        srcDark="/img/0-Intro/5-ScreenLayout/HeaderBarMainMenu-Dark.png"
+        caption="Header bar when a submenu is open" 
+        alt={"Header bar with the navigation path 'DCU Setup, Settings' on the left, followed by the camera icon, a green battery icon at 100%, the Turn off Screen button, the time and date, and the ITR logo in place of the Menu button."}
+        width="100%"
+    />
+</FigureProvider>
+
+#### On screens that use a route
+
+When a screen works with the data of a selected route, the header bar also shows a left arrow and the navigation path, as shown in <FigureRef id="Header-Bar-Route-Selected" />. To return to the route selection screen and change the route without going back through the **Main Menu**, select the left arrow.
+
+<FigureProvider>
+    <Figure 
+        id="Header-Bar-Route-Selected" 
+        src="/img/0-Intro/5-ScreenLayout/HeaderBarRouteSelected-Light.png"
+        srcDark="/img/0-Intro/5-ScreenLayout/HeaderBarRouteSelected-Dark.png"
+        caption="Header bar when a route is selected" 
+        alt={"Header bar with a left arrow, the navigation path 'Routes > (1.1%) TEST #2' and the selected machine on the left, followed by the camera icon, a green battery icon at 100%, the Turn off Screen button, the time and date, and the Menu button."}
+        width="100%"
+    />
+</FigureProvider>
+
+#### Header bar elements
+
+The following table describes the elements of the header bar.
+
+| Element                              | Description |
+| :----------------------------------- | :---------- |
+| Left arrow                           | Returns to the route selection screen. The arrow appears only on screens that need a selected route. |
+| Title, instruction, or path          | Displays the current screen title, an instruction, or the navigation path. |
+| Camera icon                          | Captures the content of the current screen. The DCU stores the last 10 screenshots. To view, send, or delete them, from the **Main Menu**, select **DCU Setup** > **Diagnostics** > **Screenshots**. For more information, see [Screenshots](../4-DCUSetup/2-Diagnostics/5-Screenshots.mdx). |
+| Battery icon                         | Displays the battery charge as a percentage. The color of the icon shows the battery level, as described in [Battery level](#battery-level). |
+| Turn off Screen                      | Turns off the display to save battery power.|
+| Time and date                        | Displays the current time and date. |
+| Menu or ITR logo                     | **Menu** opens the **Main Menu**. When the **Main Menu** or a submenu is open, the ITR logo appears in its place. |
+
+#### Battery level
+
+The color of the battery icon shows how much charge is left.
+
+| Icon | Battery level |
+| :--: | :------------ |
+| ![Green battery icon](/img/0-Intro/5-ScreenLayout/BatteryIconGreen.svg) | **Green:** The battery level is high. |
+| ![Orange battery icon](/img/0-Intro/5-ScreenLayout/BatteryIconOrange.svg) | **Orange:** The battery is partially discharged. |
+| ![Red battery icon](/img/0-Intro/5-ScreenLayout/BatteryIconRed.svg) | **Red:** The battery level is low. The DCU might shut down. |
+
+### Main workspace
+
+The main workspace (B) displays the main content of the selected screen. This is where you run tests, view data, configure settings, and complete other tasks.
+
+### Task status bar
+
+The task status bar (C) appears at the bottom left of the screen and shows the current state of the active operation in real time. It updates automatically as the DCU processes tasks. Some messages appear on every screen, and others are specific to the current screen. The following table describes the status messages that appear in the task status bar.
 
 <table>
   <colgroup>
@@ -57,7 +128,7 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#f6702f", color: "#000" }}>Connection error</span>
       </td>
       <td>
-        Indicates that a connection error has occurred during the current
+        Indicates that a connection error occurred during the current
         operation.
       </td>
     </tr>
@@ -67,8 +138,8 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#fb7d4a", color: "#000" }}>Error</span>
       </td>
       <td>
-        Indicates that an error has occurred during the current operation.
-        Review the system message bar for details about the error.
+        Indicates that an error occurred during the current operation.
+        For details about the error, check the system alert bar.
       </td>
     </tr>
 
@@ -86,8 +157,7 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#fcfd32", color: "#000" }}>Update process</span>
       </td>
       <td>
-        Indicates that the route or system update process is currently in
-        progress.
+        Indicates that a route or system update is in progress.
       </td>
     </tr>
 
@@ -96,7 +166,7 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#fcfd32", color: "#000" }}>Measurement</span>
       </td>
       <td>
-        Indicates that the DCU is actively acquiring measurement data from the
+        Indicates that the DCU is collecting measurement data from the
         connected sensor.
       </td>
     </tr>
@@ -106,7 +176,7 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#fcfd32", color: "#000" }}>Measurement: 1</span>
       </td>
       <td>
-        Indicates the current measurement count in the measurement sequence.
+        Displays the current measurement count in the measurement sequence.
       </td>
     </tr>
 
@@ -115,7 +185,7 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#fcfd32", color: "#000" }}>Waiting 1</span>
       </td>
       <td>
-        Indicates that the system is waiting before proceeding to the next
+        Indicates that the DCU is waiting before it starts the next
         operation.
       </td>
     </tr>
@@ -135,8 +205,8 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#009000", color: "#000" }}>Ready</span>
       </td>
       <td>
-        Indicates that the current function is ready for user interaction or
-        that an operation has completed successfully.
+        Indicates that the current function is ready for you to use, or
+        that an operation completed successfully.
       </td>
     </tr>
 
@@ -145,7 +215,7 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#33a332", color: "#000" }}>Store completed</span>
       </td>
       <td>
-        Indicates that the measurement data has been stored successfully.
+        Indicates that the DCU stored the measurement data successfully.
       </td>
     </tr>
 
@@ -154,7 +224,7 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#33a332", color: "#000" }}>Measurement nr : 3</span>
       </td>
       <td>
-        Indicates the current measurement number being performed.
+        Displays the number of the measurement in progress.
       </td>
     </tr>
 
@@ -172,10 +242,75 @@ the active operation. The status bar updates automatically as the DCU processes 
         <span className="status-chip" style={{ backgroundColor: "#3536af", color: "#fff" }}>Stop request</span>
       </td>
       <td>
-        Indicates that the current operation is in the process of stopping. The
-        DCU is completing any remaining tasks before returning to the Ready
-        state.
+        Indicates that the current operation is stopping. The DCU completes
+        any remaining tasks, and then returns to the Ready state.
       </td>
     </tr>
   </tbody>
 </table>
+
+### System alert bar
+
+The system alert bar (D) appears at the bottom right of the screen and displays the most recent system message. For example, <FigureRef id="System-Alert-Bar" /> shows the message that appears if you start a software upgrade from a USB drive and no drive is connected.
+
+<FigureProvider>
+    <Figure 
+        id="System-Alert-Bar" 
+        src="/img/0-Intro/5-ScreenLayout/SystemAlertBar-Light.png"
+        srcDark="/img/0-Intro/5-ScreenLayout/SystemAlertBar-Dark.png"
+        caption="Message in the system alert bar" 
+        alt={"Software Upgrade screen with USB Drive selected. The system alert bar at the bottom right is outlined in red and displays the message 'USB Stick not found.'"}
+        width="70%"
+    />
+</FigureProvider>
+
+#### System Alerts dialog
+
+To see the recent system message history, double-tap the system alert bar. The **System Alerts** dialog appears, as shown in <FigureRef id="System-Alerts-Dialog" />.
+
+<FigureProvider>
+    <Figure 
+        id="System-Alerts-Dialog" 
+        src="/img/0-Intro/5-ScreenLayout/SystemAlertsDialog-Light.png"
+        srcDark="/img/0-Intro/5-ScreenLayout/SystemAlertsDialog-Dark.png"
+        caption="System Alerts dialog" 
+        alt={"System Alerts dialog with the message 'USB Stick not found.' in the message list, a camera icon at the bottom left, and the Clear and Close buttons at the bottom right."}
+        width="70%"
+    />
+</FigureProvider>
+
+The following table describes the elements of the **System Alerts** dialog.
+
+| Element      | Description |
+| :----------- | :---------- |
+| Message list | Displays the recent system messages. <br />**Example:** USB Stick not found. |
+| Camera icon  | Captures the content of the screen, in the same way as the camera icon in the [header bar](#header-bar). |
+| Clear        | Removes the displayed messages from the list. |
+| Close        | Closes the **System Alerts** dialog and returns to the previous screen. |
+
+## Main Menu
+
+The **Main Menu** gives access to all the modules of the DCU application. To open the **Main Menu**, on the Home screen, select **Menu** in the upper-right corner. The **Main Menu** appears, as shown in <FigureRef id="Main-Menu" />.
+
+<FigureProvider>
+    <Figure 
+        id="Main-Menu" 
+        src="/img/0-Intro/5-ScreenLayout/MainMenu-Light.png"
+        srcDark="/img/0-Intro/5-ScreenLayout/MainMenu-Dark.png"
+        caption="Main Menu" 
+        alt={"Main Menu with the prompt 'Select menu item' and five buttons: Routes, Measurements, Special Tests, DCU Setup and Power, plus a Cancel button. The ITR logo replaces the Menu button in the header bar."}
+        width="70%"
+    />
+</FigureProvider>
+
+The following table describes the modules in the **Main Menu**. The rest of this manual describes each module in the same order.
+
+| Module                                            | Description |
+| :------------------------------------------------ | :---------- |
+| [Routes](../1-Routes/index.mdx)                   | Creates, updates, selects, and deletes measurement routes. |
+| [Measurements](../2-Measurements/index.mdx)       | Displays, transmits, and manages measurement data and reports. |
+| [Special Tests](../3-SpecialTests/index.mdx)      | Runs advanced vibration tests, such as resonance detection and balancing. |
+| [DCU Setup](../4-DCUSetup/index.mdx)              | Maintains, tests, and configures the DCU. |
+| [Power](../5-Power/index.mdx)                     | Turns off the DCU, minimizes the application, or closes the application. |
+
+To return to the Home screen, select **Cancel**.

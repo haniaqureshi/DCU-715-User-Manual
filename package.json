@@ -12,7 +12,9 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "pdf": "node scripts/build-pdf.mjs"
+    "pdf": "node scripts/build-pdf.mjs",
+    "pdf:customer": "node scripts/build-pdf.mjs customer",
+    "pdf:internal": "node scripts/build-pdf.mjs internal"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",

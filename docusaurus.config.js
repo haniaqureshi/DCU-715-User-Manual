@@ -10,6 +10,25 @@ import llmsFiles from "./plugins/llms-files.mjs";
 // true only while "yarn pdf" runs, so the numbers never appear on the website
 const IS_PDF_BUILD = process.env.PDF_BUILD === 'true';
 
+// Which edition is being built (see scripts/build-pdf.mjs and src/components/Edition.jsx):
+//   "customer" - the printed PDF shipped with the DCU. Advanced Settings pages are left out
+//                and <InternalOnly> content is hidden.
+//   "internal" - the website and the ITR Internal PDF. Everything is shown.
+const EDITION = IS_PDF_BUILD && process.env.PDF_EDITION === 'customer' ? 'customer' : 'internal';
+
+// Docs left out of the Customer PDF (paths inside the docs folder).
+// The Advanced Settings overview page (index.mdx) stays and shows a short note instead.
+const CUSTOMER_EXCLUDE = ['4-DCUSetup/4-AdvanceSettings/[0-9]*.{md,mdx}'];
+
+// Docusaurus' own default exclude list, kept so files starting with "_" are still skipped
+const DEFAULT_EXCLUDE = ['**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**', '**/*.test.{js,jsx,ts,tsx}', '**/__tests__/**'];
+
+// The two PDFs, published next to the website by .github/workflows/deploy.yml
+const PDF_FILES = {
+  customer: 'DCU-715-User-Manual.pdf',
+  internal: 'DCU-715-User-Manual-ITR-Internal.pdf',
+};
+
 // Docs version shown in the navbar. Update this when you tag a new release on GitHub.
 const DOCS_VERSION = 'v1.0.0';
 const GITHUB_REPO = 'https://github.com/haniaqureshi/DCU-715-User-Manual';
@@ -18,7 +37,7 @@ const SUPPORT_URL = 'mailto:support@ITR.com';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'DCU 715',
+  title: 'DCU715',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -37,12 +56,22 @@ const config = {
 
   onBrokenLinks: 'throw',
 
+  // The Customer PDF leaves out the Advanced Settings pages on purpose, so links to them
+  // (inside <InternalOnly>) can't be resolved there. Don't warn about those in that build.
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: EDITION === 'customer' ? 'ignore' : 'warn',
+    },
+  },
+
   // "generated" holds llms.txt, llms-full.txt and sitemap.md (made by plugins/llms-files.mjs)
   staticDirectories: ['static', 'generated'],
 
   // Read by the footer (src/theme/Footer) for the Contact link
   customFields: {
     supportUrl: SUPPORT_URL,
+    // Read by <InternalOnly> and <CustomerOnly> (src/components/Edition.jsx)
+    edition: EDITION,
   },
 
   // Inter: the site font (free; it's the font Tonder's docs fall back to)
@@ -91,6 +120,8 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
+          // The Customer PDF leaves out the Advanced Settings pages
+          exclude: EDITION === 'customer' ? [...DEFAULT_EXCLUDE, ...CUSTOMER_EXCLUDE] : DEFAULT_EXCLUDE,
           // add chapter/section numbers only when building the PDF
           remarkPlugins: IS_PDF_BUILD ? [figureRegister, pdfNumbering] : [figureRegister],
         },
@@ -169,6 +200,25 @@ const config = {
             activeBaseRegex: '^/(?!$|search)',
           },
           // Right side of the top row (the search box is centred by CSS)
+          // "Download PDF" menu with both editions of the manual
+          {
+            type: 'dropdown',
+            label: 'Download PDF',
+            position: 'right',
+            className: 'navbar-download',
+            items: [
+              {
+                label: 'Customer edition',
+                to: `pathname:///${PDF_FILES.customer}`,
+                target: '_blank',
+              },
+              {
+                label: 'ITR Internal edition',
+                to: `pathname:///${PDF_FILES.internal}`,
+                target: '_blank',
+              },
+            ],
+          },
           {
             href: SUPPORT_URL,
             label: 'Support',
